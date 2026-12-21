@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Maslahatchi</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 16px; max-width: 480px; margin: 0 auto; }
+    select, textarea, button { width: 100%; margin-top: 10px; padding: 12px; font-size: 16px; box-sizing: border-box; }
+    button { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h3>AI Maslahatchi</h3>
+  <select id="topic">
+    <option value="xarid">Xarid / obuna</option>
+    <option value="reja">Kunlik reja</option>
+    <option value="umumiy">Boshqa</option>
+  </select>
+  <textarea id="text" rows="4" placeholder="Holatni yoki savolni yozing..."></textarea>
+  <button id="send" type="button">Botga yuborish</button>
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+    document.getElementById("send").onclick = () => {
+      const text = document.getElementById("text").value.trim();
+      if (!text) return;
+      tg.sendData(JSON.stringify({
+        topic: document.getElementById("topic").value,
+        text
+      }));
+      tg.close();
+    };
+  </script>
+</body>
+</html>
